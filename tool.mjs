@@ -6,3 +6,8 @@ export function checkout(directory) {
   return result.status === 0 ? result.stdout.trimEnd() : '';
 }
 
+export function summarize(text) {
+  const [heading, ...paths] = text.split(/\r?\n/);
+  return { branch: heading.startsWith('## ') ? heading.slice(3) : null, changes: paths.filter(Boolean).length };
+}
+
