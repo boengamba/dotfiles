@@ -1,3 +1,4 @@
+import { pathToFileURL } from 'node:url';
 import { spawnSync } from 'node:child_process';
 
 export function checkout(directory) {
@@ -11,3 +12,6 @@ export function summarize(text) {
   return { branch: heading.startsWith('## ') ? heading.slice(3) : null, changes: paths.filter(Boolean).length };
 }
 
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  console.log(JSON.stringify(summarize(checkout(process.argv[2] || process.cwd())), null, 2));
+}
